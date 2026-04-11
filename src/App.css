@@ -1,0 +1,29 @@
+body {
+  @apply bg-gradient-to-br from-green-200 via-blue-200 to-purple-200 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900;
+  min-height: 100vh;
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+:root[data-theme='light'] {
+  --bg-color: #fff;
+  --text-color: #000;
+}
+
+:root[data-theme='dark'] {
+  --bg-color: #111;
+  --text-color: #fff;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
