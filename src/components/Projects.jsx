@@ -1,109 +1,119 @@
-import React from "react";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-
-const projectsData = [
- {
-    id: 1,
-    title: "Expense Tracker Dashboard",
-    description:
-      "A full-stack MERN application to track income and expenses, visualize spending using charts, and export financial reports.",
-    image: "expense-tracker.png",
-    github: "https://github.com/Prachi30105/mern-expense-tracker",
-    demo: "https://mern-expense-tracker-red-tau.vercel.app",
-  },
-  {
-    id: 2,
-    title: "Task Manager – MERN App",
-    description:
-      "A task management application that allows users to create, update, complete, and delete tasks with categories and due dates.",
-    image: "task-manager.png",
-    github: "https://github.com/Prachi30105/task-manager-mern",
-    demo: "https://task-manager-mern.vercel.app",
-  },
-  {
-    id: 3,
-    title: "Job Tracker Dashboard",
-    description:
-      "A job tracking dashboard built with the MERN stack that allows users to manage job applications, track application progress, and update status.",
-    image: "job-tracking.png",
-    github: "https://github.com/Prachi30105/job-tracker",
-    demo: "https://job-tracker.vercel.app",
-  },
-];
+import React, { useState } from "react";
+import task from "../assets/projects/task-manager.png";
+import expense from "../assets/projects/expense-tracker.png";
+import job from "../assets/projects/job-tracker.png";
+import DemoModal from "./DemoModal";
 
 const Projects = () => {
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const projects = [
+    {
+      title: "Task Manager",
+      image: task,
+      description:
+        "A full-stack MERN application to manage daily tasks with CRUD operations, priority levels, and status tracking.",
+      tech: "React • Node.js • Express • MongoDB",
+      github: "#",
+      demoUrl: "", // Add your demo URL here
+    },
+    {
+      title: "Expense Tracker",
+      image: expense,
+      description:
+        "Track income and expenses with real-time balance calculation and category-based filtering.",
+      tech: "React • Node.js • MongoDB",
+      github: "#",
+      demoUrl: "", // Add your demo URL here
+    },
+    {
+      title: "Job Tracker",
+      image: job,
+      description:
+        "Organize job applications with status updates like Applied, Interview, and Offer.",
+      tech: "React • Express • MongoDB",
+      github: "#",
+      demoUrl: "", // Add your demo URL here
+    },
+  ];
+
   return (
-    <div
-      className="bg-white text-black dark:bg-gray-900 dark:text-white py-20"
-      id="projects"
-    >
-      <div className="container mx-auto px-8 md:px-16 lg:px-24">
-        <h2 className="text-4xl font-bold text-center mb-12">My Projects</h2>
+    <>
+      <section
+        id="projects"
+        className="py-20 bg-white dark:bg-gray-900"
+      >
+        <div className="max-w-6xl mx-auto px-6">
+          
+          {/* Section Title */}
+          <h2 className="text-4xl font-bold text-center mb-12 dark:text-white">
+            My Projects
+          </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projectsData.map((project) => (
-            <div
-              key={project.id}
-              className="bg-gray-800 p-6 rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105"
-            >
-              <img
-                src={project.image}
-                alt={project.title}
-                className="rounded-lg mb-4 w-full h-48 object-cover"
-              />
+          {/* Project Grid */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {projects.map((project, index) => (
+              <div
+                key={index}
+                className="bg-gray-100 dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-3 hover:shadow-2xl transition duration-300"
+              >
+                
+                {/* Project Image */}
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-48 w-full object-cover"
+                />
 
-              <h3 className="text-2xl font-bold mb-2 text-white">
-                {project.title}
-              </h3>
+                {/* Project Content */}
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold mb-2 dark:text-white">
+                    {project.title}
+                  </h3>
 
-              <p className="text-gray-300 mb-4">{project.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm">
+                    {project.description}
+                  </p>
 
-              {/* Buttons */}
-              <div className="flex gap-4">
+                  <p className="text-indigo-500 text-sm mb-4 font-medium">
+                    {project.tech}
+                  </p>
 
-                {/* GitHub */}
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center bg-gray-700 text-white px-4 py-2 rounded-full hover:bg-gray-600 transition"
-                >
-                  <FaGithub className="mr-2" />
-                  GitHub
-                </a>
+                  {/* Buttons */}
+                  <div className="flex gap-3">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 text-sm bg-gray-900 text-white rounded-lg hover:bg-black transition"
+                    >
+                      GitHub
+                    </a>
 
-                {/* Live Demo */}
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center bg-gradient-to-r from-green-400 to-blue-500 text-white px-4 py-2 rounded-full hover:from-blue-500 hover:to-green-400 transition"
-                >
-                  <FaExternalLinkAlt className="mr-2" />
-                  Live Demo
-                </a>
+                    <button
+                      onClick={() => setSelectedProject(project)}
+                      className="px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+                    >
+                      Live Demo
+                    </button>
+                  </div>
 
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* Check My Github Button */}
-        <div className="flex justify-center mt-16">
-          <a
-            href="https://github.com/Prachi30105"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-green-400 to-blue-500 text-white text-lg font-semibold rounded-full shadow-lg hover:from-blue-500 hover:to-green-400 transition-all duration-300 border-2 border-transparent hover:border-blue-600"
-          >
-            Check My Github
-            <span className="ml-3 transform group-hover:translate-x-1 transition-transform duration-300 text-2xl">
-              →
-            </span>
-          </a>
-        </div>
-      </div>
-    </div>
+      {/* Demo Modal */}
+      {selectedProject && (
+        <DemoModal
+          project={selectedProject}
+          isOpen={!!selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
+    </>
   );
 };
 

@@ -1,15 +1,21 @@
-import React from 'react';
+import React from "react";
 
 const Card = ({ icon, title, description }) => {
   return (
-    <div className="flex items-start gap-4 bg-white dark:bg-gray-800 shadow rounded-lg p-6 border border-gray-100 dark:border-gray-700">
-      <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-green-400 to-blue-500 text-white text-2xl">
+    <div className="bg-gray-100 dark:bg-gray-800 p-6 rounded-xl shadow-md hover:scale-105 transition">
+
+      <div className="text-2xl text-blue-500 mb-3">
         {icon}
       </div>
-      <div>
-        <h3 className="text-lg font-bold text-gray-900 mb-1">{title}</h3>
-        <p className="text-gray-600 text-base leading-relaxed">{description}</p>
-      </div>
+
+      <h3 className="text-xl font-bold mb-2">
+        {title}
+      </h3>
+
+      <p className="text-sm text-gray-600 dark:text-gray-300">
+        {description}
+      </p>
+
     </div>
   );
 };

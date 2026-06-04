@@ -1,22 +1,51 @@
-import React from 'react';
-import { ThemeToggle } from './ThemeContext';
+import React from "react";
+import { Link } from "react-scroll";
+
 const Navbar = () => {
   return (
-    <>
-      <nav className="bg-white text-black dark:bg-gray-900 dark:text-white px-4 md:px-16 lg:px-24 fixed top-0 w-full z-20 ">
-        <div className="container py-2 flex justify-center md:justify-between items-center">
-          <div className="text-1xl font-bold hidden md:inline">Prachi Patel</div>
-          <div className="space-x-6 flex items-center">
-            <a href="#home" className="hover:text-blue-600 dark:hover:text-green-400">Home</a>
-            <a href="#about" className="hover:text-blue-600 dark:hover:text-green-400">About Me</a>
-            <a href="#skills" className="hover:text-blue-600 dark:hover:text-green-400">Skills</a>
-            <a href="#projects" className="hover:text-blue-600 dark:hover:text-green-400">Projects</a>
-            <a href="#contact" className="hover:text-blue-600 dark:hover:text-green-400">Contact</a>
-            <ThemeToggle />
-          </div>
+    <nav className="fixed w-full bg-white dark:bg-gray-900 shadow z-50">
+
+      <div className="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
+
+        <h1 className="text-xl font-bold dark:text-white">
+          Prachi Patel
+        </h1>
+
+        <div className="flex gap-6 text-gray-700 dark:text-white">
+
+          <Link to="home" smooth={true} className="cursor-pointer">
+            Home
+          </Link>
+
+          <Link to="about" smooth={true} className="cursor-pointer">
+            About
+          </Link>
+
+          <Link to="skills" smooth={true} className="cursor-pointer">
+            Skills
+          </Link>
+
+          <Link to="projects" smooth={true} className="cursor-pointer">
+            Projects
+          </Link>
+
+          {/* GitHub link */}
+          <a
+            href="https://github.com/Prachi30105"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cursor-pointer hover:text-indigo-500"
+          >
+            GitHub
+          </a>
+
+          <Link to="contact" smooth={true} className="cursor-pointer">
+            Contact
+          </Link>
+
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 };
 

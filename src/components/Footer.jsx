@@ -1,40 +1,11 @@
-import React from 'react'
-import { FaGithub, FaLinkedin, FaMedium, FaFacebook } from 'react-icons/fa';
+import React from "react";
 
 const Footer = () => {
   return (
-    <footer className='bg-white text-black dark:bg-gray-900 dark:text-white py-8'>
-        <div className='container mx-auto px-8 md:px-16 lg:px-24'>
-            <div className='flex flex-col md:flex-row md:space-x-12 items-center m-4'>
-               <div className=' flex-1 mb-4 md:mb-0'>
-                 <h3 className='text-2xl font-bold mb-2'>Prachi Patel</h3>
-                    <p className='text-gray-400'>Web Developer</p>
-               </div>
-                <div className='flex-1 w-full'>
-                    <form className='flex items-center justify-center'>
-                        <input type="email" placeholder='Enter Email' className='w-full p-2 rounded-l-lg bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 focus:outline-none focus:border-green-400 text-black dark:text-white' />
-                        <button className='bg-gradient-to-r from-green-400 to-blue-500 text-white px-4 py-2 rounded-r-lg'>Subscribe</button>
-                    </form>
-                </div>
-            </div>
-            <div className='border-t border-gray-600 pt-4 flex flex-col md:flex-row justify-between items-center'>
-              <p className='text-gray-400 mb-4 md:mb-0'>
-                &copy; {new Date().getFullYear()} Prachi. All rights reserved.
-              </p>
-              <div className='flex space-x-4 mb-4 md:mb-0'>
-                <a href="#" className='text-gray-400 hover:text-white'><FaFacebook /></a>
-                <a href="#" className='text-gray-400 hover:text-white'><FaLinkedin /></a>
-                <a href="#" className='text-gray-400 hover:text-white'><FaMedium /></a>
-                <a href="#" className='text-gray-400 hover:text-white'><FaGithub /></a>
-              </div>
-              <div className='flex space-x-4'>
-                <a href="#" className='text-gray-400 hover:text-white'>Privacy</a>
-                <a href="#" className='text-gray-400 hover:text-white'>Terms of Service</a>
-              </div>
-            </div>
-        </div>
+    <footer className="py-6 text-center bg-gray-900 text-white">
+      <p>© {new Date().getFullYear()} Prachi Patel</p>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
