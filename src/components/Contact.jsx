@@ -21,9 +21,12 @@ const Contact = () => {
           <div className="bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow">
             <FaEnvelope className="text-indigo-500 text-3xl mx-auto mb-3" />
             <h3 className="font-semibold dark:text-white">Email</h3>
-            <p className="text-gray-600 dark:text-gray-300">
-              youremail@gmail.com
-            </p>
+            <a
+              href="mailto:Prachipatel30105@gmail.com"
+              className="text-indigo-500 hover:underline"
+            >
+              Prachipatel30105@gmail.com
+            </a>
           </div>
 
           {/* GitHub */}
@@ -31,11 +34,11 @@ const Contact = () => {
             <FaGithub className="text-indigo-500 text-3xl mx-auto mb-3" />
             <h3 className="font-semibold dark:text-white">GitHub</h3>
             <a
-              href="https://github.com/YOUR_GITHUB"
+              href="https://github.com/Prachi30105"
               target="_blank"
               className="text-indigo-500"
             >
-              github.com/YOUR_GITHUB
+              github.com/Prachi30105
             </a>
           </div>
 
@@ -44,7 +47,7 @@ const Contact = () => {
             <FaLinkedin className="text-indigo-500 text-3xl mx-auto mb-3" />
             <h3 className="font-semibold dark:text-white">LinkedIn</h3>
             <a
-              href="https://linkedin.com/in/YOUR_LINKEDIN"
+              href="https://www.linkedin.com/in/prachi-patel-446b5533a"
               target="_blank"
               className="text-indigo-500"
             >

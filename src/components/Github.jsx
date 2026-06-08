@@ -12,7 +12,7 @@ const Github = () => {
     "https://github-readme-stats.vercel.app/api/top-langs/?username=Prachi30105&layout=compact&theme=tokyonight";
 
   return (
-    <section className="py-20 bg-gray-100 dark:bg-gray-800">
+    <section id="github" className="py-20 bg-gray-100 dark:bg-gray-800">
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-4xl font-bold text-center mb-12 dark:text-white">
           GitHub Activity

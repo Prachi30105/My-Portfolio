@@ -31,11 +31,21 @@ const Main = () => {
           </a>
 
           <a
-            href="https://github.com/YOUR_GITHUB"
+            href="https://github.com/Prachi30105"
             target="_blank"
+            rel="noopener noreferrer"
             className="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-indigo-600 transition"
           >
             GitHub
+          </a>
+          
+          <a
+            href="/My-Portfolio/PrachiPatel-Full-Stack-Developer.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-indigo-600 transition"
+          >
+            Resume
           </a>
 
         </div>

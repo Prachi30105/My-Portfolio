@@ -14,8 +14,8 @@ const Projects = () => {
       description:
         "A full-stack MERN application to manage daily tasks with CRUD operations, priority levels, and status tracking.",
       tech: "React • Node.js • Express • MongoDB",
-      github: "#",
-      demoUrl: "", // Add your demo URL here
+      github: "https://github.com/Prachi30105",
+      demoUrl: "/My-Portfolio/task-manager-demo.html",
     },
     {
       title: "Expense Tracker",
@@ -23,8 +23,8 @@ const Projects = () => {
       description:
         "Track income and expenses with real-time balance calculation and category-based filtering.",
       tech: "React • Node.js • MongoDB",
-      github: "#",
-      demoUrl: "", // Add your demo URL here
+      github: "https://github.com/Prachi30105",
+      demoUrl: "/My-Portfolio/expense-tracker-demo.html",
     },
     {
       title: "Job Tracker",
@@ -32,8 +32,8 @@ const Projects = () => {
       description:
         "Organize job applications with status updates like Applied, Interview, and Offer.",
       tech: "React • Express • MongoDB",
-      github: "#",
-      demoUrl: "", // Add your demo URL here
+      github: "https://github.com/Prachi30105",
+      demoUrl: "/My-Portfolio/job-tracker-demo.html",
     },
   ];
 

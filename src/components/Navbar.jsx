@@ -28,16 +28,10 @@ const Navbar = () => {
           <Link to="projects" smooth={true} className="cursor-pointer">
             Projects
           </Link>
-
-          {/* GitHub link */}
-          <a
-            href="https://github.com/Prachi30105"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cursor-pointer hover:text-indigo-500"
-          >
+          
+          <Link to="github" smooth={true} className="cursor-pointer">
             GitHub
-          </a>
+          </Link>
 
           <Link to="contact" smooth={true} className="cursor-pointer">
             Contact
