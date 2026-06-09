@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Job Tracker Demo</title>
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .demo-badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+        .job-input {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 24px;
+            background: #00f2fe;
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #4facfe;
+            color: white;
+        }
+        .jobs {
+            list-style: none;
+        }
+        .job-item {
+            background: #f5f5f5;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #00f2fe;
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .job-title {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+        .job-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-applied {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-interview {
+            background: #cfe2ff;
+            color: #084298;
+        }
+        .status-offer {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+        .job-company {
+            color: #666;
+            font-size: 14px;
+        }
+        .job-date {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="demo-badge">✨ DEMO VERSION</div>
+            <h1>💼 Job Tracker</h1>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Applied</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Interviews</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">Offers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Rejected</div>
+                </div>
+            </div>
+
+            <div class="job-input">
+                <input type="text" placeholder="Company name..."
+                    id="jobCompany">
+                <input type="text" placeholder="Position title..."
+                    id="jobTitle">
+                <select id="jobStatus">
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+                <button onclick="addJob()">Add Job Application</button>
+            </div>
+
+            <ul class="jobs" id="jobList">
+                <div class="job-item">
+                    <div class="job-header">
+                        <div class="job-title">Senior React Developer</div>
+                        <div class="job-status status-offer">✓ Offer</div>
+                    </div>
+                    <div class="job-company">🏢 Tech Startup Inc</div>
+                    <div class="job-date">Applied: Dec 15, 2024</div>
+                </div>
+                <div class="job-item">
+                    <div class="job-header">
+                        <div class="job-title">Full Stack Developer</div>
+                        <div class="job-status status-interview">📞
+                            Interview</div>
+                    </div>
+                    <div class="job-company">🏢 Innovation Labs</div>
+                    <div class="job-date">Applied: Dec 10, 2024</div>
+                </div>
+                <div class="job-item">
+                    <div class="job-header">
+                        <div class="job-title">Frontend Engineer</div>
+                        <div class="job-status status-applied">📝 Applied</div>
+                    </div>
+                    <div class="job-company">🏢 Digital Solutions</div>
+                    <div class="job-date">Applied: Dec 5, 2024</div>
+                </div>
+            </ul>
+        </div>
+        <script>
+        function addJob() {
+            const company = document.getElementById('jobCompany').value;
+            const title = document.getElementById('jobTitle').value;
+            const status = document.getElementById('jobStatus').value;
+            
+            if (company.trim() === '' || title.trim() === '') return;
+            
+            const statusClass = 'status-' + status.toLowerCase();
+            const emoji = status === 'Offer' ? '✓' : status === 'Interview' ? '📞' : '📝';
+            
+            const div = document.createElement('div');
+            div.className = 'job-item';
+            div.innerHTML = `
+                <div class="job-header">
+                    <div class="job-title">${title}</div>
+                    <div class="job-status ${statusClass}">${emoji} ${status}</div>
+                </div>
+                <div class="job-company">🏢 ${company}</div>
+                <div class="job-date">Applied: ${new Date().toLocaleDateString()}</div>
+            `;
+            document.getElementById('jobList').appendChild(div);
+            document.getElementById('jobCompany').value = '';
+            document.getElementById('jobTitle').value = '';
+        }
+    </script>
+    </body>
+</html>
